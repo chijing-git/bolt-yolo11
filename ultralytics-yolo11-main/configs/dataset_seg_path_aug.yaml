@@ -1,0 +1,13 @@
+# YOLO11-seg 螺栓分割数据集配置 (离线增强版)
+# 确保冒号后面都有一个标准的半角空格
+# 增强策略: 4x 离线增强 (CLAHE / 噪声 / 运动模糊 / 光照突变 / Flip / Rotate90，剔除 CoarseDropout)
+# 训练时需关闭在线增强（degrees=0, scale=0, mosaic=0 等），避免双重增强
+path: E:/Bolt_Assembly_MLOps/ultralytics-yolo11-main/dataset/dataset_dedup_0522_seg_split_aug
+train: images/train
+val: images/val
+nc: 4
+names:
+  0: hex_bolt
+  1: socket_bolt
+  2: flange_bolt
+  3: crosshead_bolt

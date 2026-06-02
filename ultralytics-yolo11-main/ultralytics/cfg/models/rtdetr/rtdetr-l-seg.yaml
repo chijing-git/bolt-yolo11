@@ -1,0 +1,25 @@
+# Ultralytics YOLO 🚀, AGPL-3.0 license
+# RT-DETR-L-seg instance segmentation model with HGNetV2 backbone.
+# P3, P4, P5 feature maps feed into RTDETRDecoder with mask head.
+
+# Parameters
+nc: 4
+scales:
+  l: [1.0, 1.0, 512]
+
+# HGNetV2 Backbone
+backbone:
+  # [from, repeats, module, args]
+  - [-1, 1, HGStem, [32, 48]]          # 0-P2/4  (48ch)
+  - [-1, 6, HGBlock, [48, 128, 3]]     # 1-P3/8  (128ch)
+  - [-1, 6, HGBlock, [128, 256, 3]]    # 2-P4/16 (256ch)
+  - [-1, 6, HGBlock, [256, 512, 3]]    # 3-P5/32 (512ch)
+
+# Head
+# RTDETRDecoder args AFTER nc (auto-inserted channels at index 1):
+#   hd=256, nq=300, ndp=4, nh=8, ndl=6, d_ffn=1024, dropout=0.0,
+#   act=nn.ReLU(), eval_idx=-1, nd=100, label_noise_ratio=0.5,
+#   box_noise_scale=1.0, learnt_init_query=False,
+#   nm=32, npr=256
+head:
+  - [[1, 2, 3], 1, RTDETRDecoder, [nc, 256, 300, 4, 8, 6, 1024, 0.0, "nn.ReLU()", -1, 100, 0.5, 1.0, false, 32, 256]]
